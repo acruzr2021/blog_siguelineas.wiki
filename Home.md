@@ -1,7 +1,7 @@
 # ROBOT SIGUELINEAS
 
 # Indice
-* [Introducción][intr]
+* [Introducción][#Introducción]
 * [Implementación][imp]
   * [Comunicación Serie][serial]
   * [Wifi][wifi]
@@ -11,7 +11,6 @@
 * [Resultado][res]
 
 
-[intr]: https://github.com/acruzr2021/blog_siguelineas/wiki#introducci%C3%B3n
 [imp]:
 [serial]:
 [wifi]:
