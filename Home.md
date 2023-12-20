@@ -11,7 +11,7 @@
 * [Resultado][res]
 
 
-[intr]: 
+[intr]: https://github.com/acruzr2021/blog_siguelineas/wiki#introducci%C3%B3n
 [imp]:
 [serial]:
 [wifi]:
