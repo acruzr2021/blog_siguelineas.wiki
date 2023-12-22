@@ -6,7 +6,7 @@
   * [Comunicación Serie][serial]
   * [Wi-Fi][wifi]
   * [MQTT][mqtt]
-  * [RTO][rto]
+  * [FreeRTOS][rto]
 * [Dificultades][dif]
 * [Resultado][res]
 
@@ -44,7 +44,8 @@ También hay que tener en cuenta que esto es solo una parte de todo el código q
 
 ## MQTT
 
-## RTO
+## FreeRTOS
 
 Esto no aparece en el enunciado de la práctica, pero fue algo intetesante que se comentó en clase y nos pareció algo muy útil.
 
+FreeRTOS se trata de un kernel de tiempo real para sistemas embebidos. Organiza tareas como hilos independientes por prioridades.
