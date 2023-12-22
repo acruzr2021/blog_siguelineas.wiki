@@ -30,6 +30,13 @@ Este es el blog de la [práctica p4](https://gitlab.eif.urjc.es/roberto.calvo/se
 
 ## Comunicación en serie
 
+La comunicación serie es el proceso por el cual dos máquinas se comunican enviando datos de bit en bit de forma secuencial. Para ello se suele hacer uso de un canal de comunicación o buses.
+
+Existen diversos protocolos y sistemas que lo usan, además de poder ser una comunicación síncrona o asíncrona. En nuestro caso, nos centraremos en el protocolo UART (Universal Asynchronous Receiver-Transmitter).
+
+
+
+
 ## Wi-Fi
 
 Para conseguir que la ESP32 se conectara a un Wi-Fi se tenía que añadir el código que nos proporcionó el profesor, que varía según a qué Wi-Fi nos conectamos.
