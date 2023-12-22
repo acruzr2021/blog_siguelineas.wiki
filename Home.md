@@ -34,7 +34,7 @@ La comunicación serie es el proceso por el cual dos máquinas se comunican envi
 
 Existen diversos protocolos y sistemas que lo usan, además de poder ser una comunicación síncrona o asíncrona. En nuestro caso, nos centraremos en el protocolo UART (Universal Asynchronous Receiver-Transmitter).
 
-
+La placa Arduino UNO tiene dos pines para la comunicación serie: TX que nos permite el envío de datos; y RX para la recepción. Estos puertos van conectados mediante un cable al microcontrolador ESP32. Para ello, deben
 
 
 ## Wi-Fi
