@@ -1,24 +1,14 @@
 # ROBOT SIGUELINEAS
 
-# Indice
-* [Introducción][#Introducción]
-* [Implementación][imp]
-  * [Comunicación Serie][serial]
-  * [Wi-Fi][wifi]
-  * [MQTT][mqtt]
-  * [FreeRTOS][rto]
-* [Dificultades][dif]
-* [Resultado][res]
-
-
-[imp]:
-[serial]:
-[wifi]:
-[mqtt]:
-[rto]:
-[dif]:
-[res]:
-
+# Índice
+* [Introducción](#introducción)
+* [Implementación](#implementación)
+  * [Comunicación en serie](#comunicación-en-serie)
+  * [Wi-Fi](#wi-fi)
+  * [MQTT](#mqtt)
+  * [FreeRTOS](#freertos)
+* [Dificultades](#dificultades)
+* [Resultado](#resultado)
 
 ---
 
@@ -26,7 +16,12 @@
 
 Este es el blog de la [práctica p4](https://gitlab.eif.urjc.es/roberto.calvo/setr/-/wikis/P4FollowLine) de la asignatura Sistemas empotrados y de tiempo real. Esta práctica trata de implementar un robot siguelíneas que de una vuelta en el menor tiempo posible hasta que detecte un obstáculo. El microcontrolador principal del robot es un Arduino UNO y se comunica en serie con una ESP32, que manda a un servidor MQTT mensajes JSON dando información sobre el estado en tiempo real del siguelineas.
 
+![Coche Arduino](https://github.com/acruzr2021/blog_siguelineas/assets/92941087/975aa952-e8d0-4ae4-bae8-518ea7f7382a)
+
+
 # Implementación
+
+En los siguientes apartados aclararemos las diferentes herramientas que hemos usado para la realización de la práctica.
 
 ## Comunicación en serie
 
@@ -59,8 +54,28 @@ También hay que tener en cuenta que esto es solo una parte de todo el código q
 
 ## MQTT
 
+MQTT, Message Queuing Telemetry Transport, es un protocolo de comunicación máquina a máquina basado en el modelo publicador/suscriptor, teniendo un servidor central o broker. Sigue el estándar del protocolo IoT.
+
+Dispone de distintos mecanismos de calidad de servicio, en nuestro caso, como no hemos especificado ninguno, se usa el por defecto, QoS0 (el mensaje se envía una única vez, puede que en caso de fallo no se reciba). Este está implementado en el microcontrolador ESP32, el cual se declara como publicador en el topic y puerto correspondiente, y, dependiendo del carácter enviado por el Arduino mediante comunicación serie, determinamos que mensaje JSON enviar.
+
 ## FreeRTOS
 
 Esto no aparece en el enunciado de la práctica, pero fue algo intetesante que se comentó en clase y nos pareció algo muy útil.
 
-FreeRTOS se trata de un kernel de tiempo real para sistemas embebidos. Organiza tareas como hilos independientes por prioridades.
+FreeRTOS se trata de un kernel de tiempo real para sistemas embebidos. Organiza tareas como hilos independientes por prioridades. Aporta muchos beneficios respecto a la forma normal de programar en Arduino, como por ejemplo:
+* Facilita la implementación de tareas o eventos en función del tiempo.
+* Es bastante escalable dado su alta adaptabilidad a sistemas con recursos limitados.
+* Es bastante modulable dado la naturalidad de su programación en tareas.
+* Utiliza el tiempo "idle" del sistema lo que nos deja con la realización de tareas de bajo consumo o de mantenimiento del sistema, que se aprovecha muy bien en sistemas donde es muy necesaria la eficiencia energética
+
+Para comportamientos muy simples no hace falta implementar algo de este nivel, pero para tareas más complicadas es muy útil por las razones dadas anteriormente. Se puede consultar la documentación en el [siguiente enlace](https://www.freertos.org/Documentation/RTOS_book.html) para obtener más información sobre su implementación.
+
+# Dificultades
+
+Las dificultades que nos hemos encontrado a la hora de realizar la práctica son variadas. Sobre todo el ajuste de velocidad para conseguir el mejor tiempo y que a la vez siguiera detectando la línea, acostumbrarse a nuevas herramientas como FreeRTOS o la comunicación en serie.
+
+# Resultado
+
+En el siguiente vídeo se puede ver el funcionamiento de nuestro programa:
+
+[![Video Arduino Sigue Lienas](https://github.com/acruzr2021/blog_siguelineas/assets/92941087/288a3485-6780-4acd-ad4e-d7171d631405)](https://www.youtube.com/watch?v=5g6rnanB05c)
