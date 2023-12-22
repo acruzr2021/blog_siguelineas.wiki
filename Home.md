@@ -32,9 +32,17 @@ Este es el blog de la [práctica p4](https://gitlab.eif.urjc.es/roberto.calvo/se
 
 La comunicación serie es el proceso por el cual dos máquinas se comunican enviando datos de bit en bit de forma secuencial. Para ello se suele hacer uso de un canal de comunicación o buses.
 
-Existen diversos protocolos y sistemas que lo usan, además de poder ser una comunicación síncrona o asíncrona. En nuestro caso, nos centraremos en el protocolo UART (Universal Asynchronous Receiver-Transmitter).
+Existen diversos protocolos y sistemas que lo usan, además de poder ser una comunicación síncrona o asíncrona. En nuestro caso, nos centraremos en el protocolo UART (Universal Asynchronous Receiver-Transmitter). Se utiliza una transmisión asíncrona, lo que significa que no hay un reloj compartido entre el emisor y el receptor. En lugar de eso, ambos dispositivos deben acordar la velocidad de transmisión o baudios, la cual determina la velocidad a la que los bits se transmiten a lo largo del canal de comunicación, 9600 baudios en este caso.
 
-La placa Arduino UNO tiene dos pines para la comunicación serie: TX que nos permite el envío de datos; y RX para la recepción. Estos puertos van conectados mediante un cable al microcontrolador ESP32. Para ello, deben estar configurados a la misma velocidad en ambas placas, 9600 baudios en este caso.
+La placa Arduino UNO tiene dos pines para la comunicación serie: TX que nos permite el envío de datos; y RX para la recepción. Estos puertos van conectados mediante un cable al microcontrolador ESP32.
+
+En la ESP se debe inicializar la función Serial dos veces, una para imprimir por pantalla y otra para la comunicación. Esta última se inicializa de esta forma:
+
+```cpp
+Serial.begin(9600, SERIAL_8N1);
+```
+
+La comunicación se realiza mediante las funciones de Serial.print() para el envío de datos y Serial.read() para recibirlos. 
 
 
 ## Wi-Fi
