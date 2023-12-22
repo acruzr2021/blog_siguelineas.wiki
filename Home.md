@@ -72,7 +72,7 @@ Para comportamientos muy simples no hace falta implementar algo de este nivel, p
 
 # Dificultades
 
-Las dificultades que nos hemos encontrado a la hora de realizar la práctica son variadas. Sobre todo el ajuste de velocidad para conseguir el mejor tiempo y que a la vez siguiera detectando la línea, acostumbrarse a nuevas herramientas como FreeRTOS o la comunicación en serie.
+Las dificultades que nos hemos encontrado a la hora de realizar la práctica son variadas. Sobre todo el ajuste de velocidad para conseguir el mejor tiempo y que a la vez siguiera detectando la línea, acostumbrarse a nuevas herramientas como FreeRTOS o la comunicación en serie. También añadir que nos fue imposible implementar el PID a tiempo debido a complicaciones mencionadas anteriormente.
 
 # Resultado
 
