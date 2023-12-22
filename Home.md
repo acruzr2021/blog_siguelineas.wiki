@@ -76,6 +76,6 @@ Las dificultades que nos hemos encontrado a la hora de realizar la práctica son
 
 # Resultado
 
-En el siguiente vídeo se puede ver el funcionamiento de nuestro programa:
+En el siguiente vídeo se puede ver el funcionamiento de nuestro programa, conseguimos el segundo mejor tiempo con 9'8 segundos 😎:
 
 [![Video Arduino Sigue Lienas](https://github.com/acruzr2021/blog_siguelineas/assets/92941087/288a3485-6780-4acd-ad4e-d7171d631405)](https://www.youtube.com/watch?v=5g6rnanB05c)
